@@ -1,0 +1,276 @@
+/* Effects: liquid glass, jelly text, border glint, decorations, page background. */
+
+/* ==========================================================================
+   Liquid glass: shared surface
+   ========================================================================== */
+
+.search,
+.user,
+.panel,
+.sc,
+.sc.white,
+.theme>span,
+.tb,
+.round,
+.side a,
+.pill,
+.card {
+  background:
+    radial-gradient(70% 90% at 100% 100%,var(--d1),var(--d2) 25%,var(--d3) 45%,transparent 70%),
+    radial-gradient(60% 80% at 0 0,var(--d4),transparent 60%),
+    linear-gradient(180deg,rgba(255,255,255,var(--gl1)),rgba(255,255,255,0) 40%),
+    linear-gradient(118deg,rgba(255,255,255,0) 34%,rgba(255,255,255,var(--gl2)) 42%,rgba(255,255,255,0) 50%),
+    linear-gradient(135deg,var(--g1),var(--g2));
+  -webkit-backdrop-filter: blur(14px) saturate(1.8);
+  backdrop-filter: blur(14px) saturate(1.8);
+  border: 1.5px solid var(--gd);
+  box-shadow: var(--crystal),var(--gs);
+}
+
+.sc.dark,
+.tb.on,
+.side a.on,
+.side a:hover {
+  background:
+    radial-gradient(70% 90% at 100% 100%,rgba(255,255,255,.18),rgba(255,255,255,.06) 40%,transparent 70%),
+    linear-gradient(135deg,var(--gi1),var(--gi2));
+  border-color: rgba(255,255,255,.25);
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.4),
+    inset 0 -2px 3px rgba(255,255,255,.12),
+    inset 0 0 0 3px rgba(255,255,255,.07),
+    var(--gs);
+}
+
+.panel,
+.sc {
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::before,
+.sc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(110% 60% at 25% 0%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);
+  opacity: .55;
+}
+
+.sc.dark::before {
+  opacity: .18;
+}
+
+:root[data-theme="dark"] .panel::before,
+:root[data-theme="dark"] .sc::before {
+  opacity: .15;
+}
+
+:root[data-theme="dark"] .sc small {
+  color: #cfccdb;
+}
+
+/* ==========================================================================
+   Liquid glass: GitHub button
+   ========================================================================== */
+
+.gh {
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0) 50%),
+    radial-gradient(70% 90% at 100% 100%,rgba(255,255,255,.35),transparent 70%),
+    linear-gradient(135deg,rgba(240,242,248,.95),rgba(176,184,204,.88));
+  border: 1.5px solid rgba(255,255,255,.7);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.95),
+    inset 0 -2px 3px rgba(90,105,165,.3),
+    inset 0 0 0 3px rgba(255,255,255,.2),
+    0 10px 22px rgba(60,70,120,.22);
+}
+
+/* ==========================================================================
+   Jelly text (hero name and card labels)
+   ========================================================================== */
+
+.card h1,
+.sc strong {
+  font-family: "Pacifico","Lobster","Coiny",cursive;
+  color: transparent;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.9) 0,rgba(255,255,255,0) 38%),
+    repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 .45em,rgba(255,255,255,.38) .5em .62em,rgba(255,255,255,0) .66em 1em),
+    linear-gradient(180deg,var(--j1) 0%,var(--j2) 45%,var(--j3) 70%,var(--j4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: .8px var(--js);
+  filter: drop-shadow(0 1px 0 rgba(255,255,255,.6)) drop-shadow(0 5px 6px rgba(50,60,100,.25)) drop-shadow(0 0 8px rgba(190,200,230,.45));
+}
+
+.card h1::before,
+.card h1::after {
+  content: "";
+  position: absolute;
+  top: 84%;
+  width: .2em;
+  height: .3em;
+  border-radius: 50% 50% 50% 50%/62% 62% 38% 38%;
+  background: linear-gradient(160deg,rgba(255,255,255,.95),rgba(190,198,220,.6) 40%,rgba(100,112,145,.75));
+  box-shadow: inset -1px -1px 2px rgba(255,255,255,.7),0 1px 2px rgba(50,60,100,.25);
+}
+
+.card h1::before {
+  left: 14%;
+}
+
+.card h1::after {
+  left: 58%;
+  width: .15em;
+  height: .23em;
+  top: 90%;
+}
+
+/* ==========================================================================
+   Animated border glint on the big card
+   ========================================================================== */
+
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes glint {
+  to {
+    --a: 360deg;
+  }
+}
+
+.shell::before,
+.shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    conic-gradient(from var(--a,0deg),transparent 0deg,rgba(255,255,255,.95) 14deg,transparent 40deg,transparent 95deg,rgba(255,255,255,.55) 108deg,transparent 125deg,transparent 180deg,rgba(255,255,255,.95) 196deg,rgba(215,225,255,.7) 206deg,transparent 232deg,transparent 285deg,rgba(255,255,255,.6) 300deg,transparent 322deg,transparent 360deg),
+    linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: glint 14s linear infinite;
+}
+
+.shell::after {
+  padding: 4px;
+  filter: blur(5px);
+  opacity: .8;
+}
+
+/* ==========================================================================
+   Floating decorations behind the character
+   ========================================================================== */
+
+.deco {
+  position: absolute;
+  left: 65%;
+  bottom: -138px;
+  width: min(540px,74%);
+  aspect-ratio: 1200/1217;
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.deco svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.deco .fl {
+  animation: bob 6s ease-in-out infinite alternate;
+}
+
+.deco .f2 {
+  animation-duration: 7.5s;
+  animation-delay: -2s;
+}
+
+.deco .f3 {
+  animation-duration: 5s;
+  animation-delay: -1s;
+}
+
+.deco .tw {
+  animation: tw 3s ease-in-out infinite alternate;
+}
+
+.deco .t2 {
+  animation-duration: 4s;
+  animation-delay: -1.5s;
+}
+
+.deco .tilt {
+  transform-origin: 270px 118px;
+  animation: tilt 9s ease-in-out infinite alternate;
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(-5px);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes tw {
+  from {
+    opacity: .2;
+  }
+  to {
+    opacity: .95;
+  }
+}
+
+@keyframes tilt {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+/* ==========================================================================
+   Blurred page background
+   ========================================================================== */
+
+.bgart {
+  --bg-blur: 35;
+  position: fixed;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  object-fit: cover;
+  object-position: 50% 50%;
+  filter: blur(calc(var(--bg-blur)*.4px)) saturate(1.05);
+  opacity: .85;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+:root[data-theme="dark"] .bgart {
+  filter: blur(calc(var(--bg-blur)*.4px)) saturate(1) brightness(.55);
+  opacity: .55;
+}
+

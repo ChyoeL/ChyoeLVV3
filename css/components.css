@@ -1,0 +1,803 @@
+/* Components: look of each piece (header, hero card, cards, lists, dialog). */
+
+/* ==========================================================================
+   Header: search
+   ========================================================================== */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 1 320px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--panel);
+}
+
+.search button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--inv);
+  color: var(--on-inv);
+  display: grid;
+  place-items: center;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: 0;
+  font-size: 13px;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Header: actions (bell, greeting pill, GitHub button)
+   ========================================================================== */
+
+.tr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.round {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.round b {
+  position: absolute;
+  top: 10px;
+  right: 11px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff5d8f;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 3px 3px 16px;
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.av {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#ffc2dc,#b9c8ff);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #15151c;
+  font-size: 14px;
+}
+
+img.av {
+  display: block;
+  object-fit: cover;
+  background: #000;
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,.85),0 2px 6px rgba(40,50,80,.3);
+}
+
+.gh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #15151c;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Side navigation icons
+   ========================================================================== */
+
+.side a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background .2s;
+}
+
+.side a:hover,
+.side a.on {
+  background: var(--inv);
+  color: var(--on-inv);
+}
+
+/* ==========================================================================
+   Main character image
+   ========================================================================== */
+
+.art {
+  position: absolute;
+  left: 65%;
+  bottom: -138px;
+  width: min(540px,74%);
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 1;
+  filter: drop-shadow(0 14px 22px rgba(60,40,90,.18));
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Hero card (clear acrylic card)
+   ========================================================================== */
+
+.card {
+  position: relative;
+  z-index: 3;
+  container-type: inline-size;
+  width: min(300px,46%);
+  aspect-ratio: 1.7;
+  margin: 8px 0 0;
+  border-radius: 16px;
+  color: var(--ink);
+}
+
+.card .in {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 5cqw;
+  padding: 5cqw;
+}
+
+.card .ph {
+  position: relative;
+  align-self: start;
+}
+
+.card .ph svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.card .ph path {
+  stroke: var(--ink);
+}
+
+.card .bub {
+  position: absolute;
+  left: 5%;
+  font-size: 2.9cqw;
+  font-weight: 800;
+  line-height: 1;
+  background: #fff;
+  color: #15151c;
+  border: 1.5px solid #15151c;
+  border-radius: 1.8cqw;
+  padding: 1cqw 2.2cqw;
+}
+
+.card .info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card .role {
+  font-size: 3.2cqw;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+
+.card .hi {
+  margin-top: 1.5cqw;
+  font-size: 3.8cqw;
+  font-weight: 600;
+  opacity: .75;
+}
+
+.card h1 {
+  margin: 0;
+  max-width: none;
+  font: 400 11.5cqw/1 "Coiny","Chewy","Arial Rounded MT Bold",sans-serif;
+  letter-spacing: .01em;
+  background: linear-gradient(180deg,#fbfcff 0%,#8e97ab 36%,#2b2f3d 52%,#aab3c7 72%,#eef1f8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: .7px rgba(30,35,50,.5);
+  filter: drop-shadow(0 2px 2px rgba(40,50,80,.3));
+}
+
+.card h1 {
+  font-size: 11.5cqw;
+  line-height: 1.3;
+  letter-spacing: 0;
+  margin: -1.2cqw 0 0;
+}
+
+.card .rule {
+  position: relative;
+  margin: 2.6cqw 0;
+}
+
+.card .rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 6cqw;
+  top: 0;
+  border-top: 1px solid currentColor;
+  opacity: .5;
+}
+
+.card .row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2cqw;
+  margin-top: auto;
+}
+
+.card .meta {
+  margin: 0;
+  font-size: 3.6cqw;
+  line-height: 1.5;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.card .qr {
+  flex: none;
+  width: 18cqw;
+  aspect-ratio: 1;
+  padding: 1.4cqw;
+  border: 2px solid #15151c;
+  border-radius: 2cqw;
+  background: #fff;
+  cursor: pointer;
+}
+
+.card .qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.card .st {
+  position: absolute;
+  fill: var(--ink);
+  stroke: none;
+  pointer-events: none;
+}
+
+.card .rule .st {
+  right: 0;
+  top: -2cqw;
+  width: 4cqw;
+  height: 4cqw;
+}
+
+.card .s1 {
+  top: -4cqw;
+  right: -3.5cqw;
+  width: 10cqw;
+  transform: rotate(10deg);
+}
+
+.card .s2 {
+  bottom: -4cqw;
+  left: 30cqw;
+  width: 8cqw;
+  transform: rotate(-8deg);
+}
+
+.card .s3 {
+  bottom: -6cqw;
+  right: 14cqw;
+  width: 7cqw;
+}
+
+.card .sp1 {
+  top: -2.5cqw;
+  left: -2.5cqw;
+  width: 6cqw;
+}
+
+.card .sp2 {
+  top: 46cqw;
+  right: -3cqw;
+  width: 6cqw;
+}
+
+.card .jsp {
+  fill: #fff;
+  filter: drop-shadow(0 0 2px #8f98ab) drop-shadow(0 0 5px rgba(120,132,170,.6));
+}
+
+.card .jsp1 {
+  left: 76cqw;
+  top: 11cqw;
+  width: 5.5cqw;
+}
+
+.card .jsp2 {
+  left: 43cqw;
+  top: 21cqw;
+  width: 3.6cqw;
+}
+
+/* ==========================================================================
+   Section headings and pills
+   ========================================================================== */
+
+.pill {
+  display: inline-block;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 0 .55em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.sum h2,
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sum h2 .pill,
+.panel h2 .pill {
+  font-size: 15px;
+}
+
+/* ==========================================================================
+   "What I build" cards
+   ========================================================================== */
+
+.sc {
+  position: relative;
+  display: block;
+  min-height: 140px;
+  padding: 16px;
+  border-radius: 26px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.sc.dark {
+  background: var(--inv);
+  color: var(--on-inv);
+}
+
+.sc.white {
+  background: var(--chip);
+}
+
+.sc small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sc.dark small {
+  color: inherit;
+  opacity: .65;
+}
+
+.sc strong {
+  display: block;
+  margin-top: 34px;
+  font-size: 26px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.sc strong {
+  font-family: "Coiny","Chewy","Arial Rounded MT Bold",sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.sc strong {
+  font-size: 22px;
+  letter-spacing: 0;
+  font-weight: 400;
+  white-space: nowrap;
+  line-height: 1.6;
+  margin-top: 18px;
+  padding-bottom: 2px;
+}
+
+.sc .go {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--inv);
+  color: var(--on-inv);
+  display: grid;
+  place-items: center;
+}
+
+.sc.dark .go {
+  background: var(--green);
+  color: #15151c;
+}
+
+.sc .g {
+  background: var(--green);
+  color: #15151c;
+}
+
+/* ==========================================================================
+   Panels (right column)
+   ========================================================================== */
+
+.panel {
+  background: var(--panel);
+  border-radius: 28px;
+  padding: 18px;
+}
+
+#none {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+/* ==========================================================================
+   Project list (to-do style)
+   ========================================================================== */
+
+.todo .st {
+  position: absolute;
+  fill: var(--ink);
+  stroke: none;
+  pointer-events: none;
+  opacity: .55;
+}
+
+.todo .s-a {
+  top: 12px;
+  right: 16px;
+  width: 16px;
+}
+
+.todo .s-b {
+  top: 30px;
+  right: 38px;
+  width: 9px;
+}
+
+.todo .s-c {
+  bottom: 8px;
+  left: 10px;
+  width: 12px;
+}
+
+.todo h2 {
+  display: block;
+  margin: 0 0 8px;
+}
+
+.todo .ttl {
+  display: inline-block;
+  padding: 2px 8px 6px 2px;
+  font: 400 34px/1 "Pinyon Script","Great Vibes",cursive;
+  letter-spacing: 0;
+  background: linear-gradient(180deg,#fbfcff 0%,#8e97ab 36%,#2b2f3d 52%,#aab3c7 72%,#eef1f8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: .35px rgba(30,35,50,.5);
+  filter: drop-shadow(0 1px 1px rgba(40,50,80,.3));
+}
+
+.todo .dd {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.todo .dd b {
+  font-weight: 600;
+  border-bottom: 1px solid var(--ink);
+  padding: 0 4px;
+  margin-left: 4px;
+}
+
+.todo .th,
+.todo .rw {
+  display: grid;
+  grid-template-columns: 20px 1fr 17px 17px;
+  gap: 6px;
+  align-items: center;
+}
+
+.todo .th {
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--ink);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.todo .th .mk {
+  display: grid;
+  place-items: center;
+}
+
+.todo .th .i {
+  width: 12px;
+  height: 12px;
+}
+
+.todo .rw {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--gd);
+}
+
+.todo .no {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: .65;
+}
+
+.todo .td {
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.todo .rw.done .td {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  opacity: .7;
+}
+
+.todo .rw.cx .td {
+  opacity: .45;
+  font-style: italic;
+}
+
+.bx {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 1.4px solid var(--ink);
+  border-radius: 4px;
+  background: rgba(255,255,255,.35);
+}
+
+.bx.ok[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 4px;
+  height: 9px;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(40deg);
+}
+
+.bx.no2[aria-pressed="true"] {
+  background:
+    linear-gradient(45deg,transparent 44%,var(--ink) 44% 56%,transparent 56%),
+    linear-gradient(-45deg,transparent 44%,var(--ink) 44% 56%,transparent 56%),
+    rgba(255,255,255,.35);
+}
+
+/* ==========================================================================
+   Light/dark toggle
+   ========================================================================== */
+
+.theme {
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.theme>span {
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--chip);
+}
+
+.theme div {
+  display: flex;
+  gap: 8px;
+}
+
+.tb {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--chip);
+  display: grid;
+  place-items: center;
+  transition: background .2s;
+}
+
+.tb.on {
+  background: var(--inv);
+  color: var(--on-inv);
+}
+
+/* ==========================================================================
+   Day progress
+   ========================================================================== */
+
+.perf b {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--chip);
+  margin: 12px 0 14px;
+  overflow: hidden;
+}
+
+#fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--inv);
+  transition: width .6s;
+}
+
+.time {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1;
+}
+
+.time sup {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-left: 4px;
+  letter-spacing: 0;
+}
+
+.perf small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   Script headings ("What I build", "Day progress")
+   ========================================================================== */
+
+.sum h2,
+.perf b {
+  font-family: "Pinyon Script","Great Vibes",cursive;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.sum h2 {
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.sum h2 .pill {
+  font-size: 24px;
+  padding: 0 .5em;
+}
+
+.perf b {
+  font-size: 23px;
+  line-height: 1.1;
+}
+
+/* ==========================================================================
+   WhatsApp QR dialog
+   ========================================================================== */
+
+#qrDlg {
+  border: 0;
+  border-radius: 24px;
+  padding: 20px;
+  width: min(92vw,340px);
+  background: var(--chip);
+  color: var(--ink);
+  text-align: center;
+  font-size: 13px;
+}
+
+#qrDlg::backdrop {
+  background: rgba(20,20,30,.45);
+  backdrop-filter: blur(4px);
+}
+
+#qrDlg .qrbox {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+#qrDlg .qrbox svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#qrDlg p {
+  margin: 12px 0 0;
+}
+
+#qrDlg .qra {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+#qrDlg .qra a,
+#qrDlg .qra button {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--panel);
+}
+
+#qrDlg .qra a {
+  background: var(--green);
+  color: #15151c;
+}
+

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>CHYOO – Developer</title>
+  <meta name="description" content="Personal website of CHYOO: designer, artwork and websites.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- Fonts: Plus Jakarta Sans (text), Pinyon Script (script headings), Pacifico + Coiny (jelly text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Pinyon+Script&family=Coiny&family=Pacifico&display=swap">
+
+  <!-- Styles: the ORDER matters (later files override earlier ones) -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Blurred page background (decorative). Blur strength: --bg-blur in css/effects.css -->
+  <img class="bgart" id="bgArt" src="assets/background.webp" alt="" aria-hidden="true">
+
+  <!-- SVG icon sprite. Use it anywhere with: <svg class="i"><use href="#icon-id"/></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></symbol>
+      <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
+      <symbol id="home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+      <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7"/></symbol>
+      <symbol id="code" viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+      <linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfdff"/><stop offset=".35" stop-color="#b9c0cf"/><stop offset=".6" stop-color="#f2f4fa"/><stop offset="1" stop-color="#8f98ab"/></linearGradient>
+      <symbol id="spark" viewBox="0 0 24 24"><path d="M12 1c.9 6.4 4.6 10.1 11 11-6.4.9-10.1 4.6-11 11-.9-6.4-4.6-10.1-11-11C7.4 11.1 11.1 7.4 12 1z"/></symbol>
+      <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8.5-5.4-8.5-11.2A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 8.5 2.4C20.5 15.6 12 21 12 21z"/></symbol>
+      <symbol id="heart-line" viewBox="0 0 24 24"><path d="M12 21s-8.5-5.4-8.5-11.2A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 8.5 2.4C20.5 15.6 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#15151c"/></pattern>
+      <symbol id="heart-dots" viewBox="0 0 24 24"><path d="M12 21s-8.5-5.4-8.5-11.2A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 8.5 2.4C20.5 15.6 12 21 12 21z" fill="#fff" stroke="#15151c" stroke-width="1.6"/><path d="M12 21s-8.5-5.4-8.5-11.2A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 8.5 2.4C20.5 15.6 12 21 12 21z" fill="url(#dots)"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="shell">
+
+    <!-- ===== Header: search + greeting + GitHub ===== -->
+    <header class="top">
+      <label class="search">
+        <button type="button" aria-label="Search"><svg class="i"><use href="#search"/></svg></button>
+        <input id="q" type="search" placeholder="Search projects…" aria-label="Search projects" autocomplete="off">
+      </label>
+      <div class="tr">
+        <div class="round" aria-hidden="true"><svg class="i"><use href="#bell"/></svg><b></b></div>
+        <div class="user">Hi, Chyooxo <img class="av" src="assets/avatar.webp" alt="CHYOO avatar" draggable="false"></div>
+        <a class="gh" href="" target="_blank" rel="noopener"><svg class="i"><use href="#grid"/></svg>GitHub</a>
+      </div>
+    </header>
+
+    <!-- ===== Side navigation ===== -->
+    <nav class="side" aria-label="Sections">
+      <a class="on" href="#stage" title="Home"><svg class="i"><use href="#home"/></svg></a>
+      <a href="#sum" title="What I build"><svg class="i"><use href="#code"/></svg></a>
+      <a href="" target="_blank" rel="noopener" title="GitHub profile"><svg class="i"><use href="#user"/></svg></a>
+    </nav>
+
+    <!-- ===== Hero stage: acrylic card + character ===== -->
+    <section class="stage" id="stage">
+
+      <!-- Hero card -->
+      <div class="card">
+        <div class="in">
+          <div class="ph">
+            <svg viewBox="0 0 100 120" role="img" aria-label="Character portrait">
+              <defs><clipPath id="notch"><path d="M8 1H92Q99 1 99 8V74H70V111Q70 119 62 119H8Q1 119 1 112V8Q1 1 8 1Z"/></clipPath></defs>
+              <rect width="100" height="120" fill="#e9e6ef" clip-path="url(#notch)"/>
+              <image id="phImg" x="-2.7" y="-4" width="133" height="133" preserveAspectRatio="none" href="assets/card-photo.webp" clip-path="url(#notch)"/>
+              <path d="M8 1H92Q99 1 99 8V74H70V111Q70 119 62 119H8Q1 119 1 112V8Q1 1 8 1Z" fill="none" stroke-width="2.4"/>
+            </svg>
+            <span class="bub" style="bottom:19%">HELLO</span>
+            <span class="bub" style="bottom:7%">LOVE</span>
+          </div>
+          <div class="info">
+            <span class="role">Designer &amp; Artwork</span>
+            <span class="hi">Hi, I’m</span>
+            <h1>Chyoo</h1>
+            <div class="rule"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg></div>
+            <div class="row">
+              <p class="meta">I make designer<br>&amp; artwork<br>and websites</p>
+              <!-- QR for WhatsApp. Clicking it opens the big QR dialog (see js/main.js) -->
+              <button class="qr" id="qrBtn" type="button" aria-label="Show WhatsApp QR code"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h7v1h-7zM10 0h6v1h-6zM17 0h1v1h-1zM20 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h3v1h-3zM15 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h2v1h-2zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h3v1h-3zM14 3h2v1h-2zM17 3h2v1h-2zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h2v1h-2zM13 4h3v1h-3zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM12 5h3v1h-3zM16 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h2v1h-2zM18 7h2v1h-2zM0 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM11 8h2v1h-2zM14 8h2v1h-2zM17 8h2v1h-2zM20 8h3v1h-3zM25 8h3v1h-3zM0 9h1v1h-1zM2 9h2v1h-2zM5 9h1v1h-1zM7 9h3v1h-3zM12 9h1v1h-1zM14 9h1v1h-1zM19 9h2v1h-2zM23 9h2v1h-2zM26 9h2v1h-2zM0 10h1v1h-1zM2 10h2v1h-2zM5 10h4v1h-4zM11 10h1v1h-1zM17 10h2v1h-2zM23 10h2v1h-2zM1 11h2v1h-2zM7 11h3v1h-3zM12 11h1v1h-1zM14 11h3v1h-3zM20 11h2v1h-2zM23 11h1v1h-1zM25 11h1v1h-1zM0 12h1v1h-1zM2 12h3v1h-3zM6 12h2v1h-2zM10 12h2v1h-2zM13 12h2v1h-2zM18 12h2v1h-2zM21 12h3v1h-3zM28 12h1v1h-1zM0 13h2v1h-2zM3 13h2v1h-2zM7 13h1v1h-1zM9 13h2v1h-2zM13 13h2v1h-2zM17 13h1v1h-1zM19 13h1v1h-1zM22 13h3v1h-3zM27 13h2v1h-2zM0 14h3v1h-3zM5 14h2v1h-2zM10 14h2v1h-2zM13 14h4v1h-4zM18 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h2v1h-2zM1 15h3v1h-3zM7 15h1v1h-1zM10 15h1v1h-1zM13 15h2v1h-2zM16 15h1v1h-1zM20 15h2v1h-2zM23 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM1 16h1v1h-1zM6 16h2v1h-2zM12 16h1v1h-1zM14 16h2v1h-2zM17 16h5v1h-5zM25 16h2v1h-2zM0 17h1v1h-1zM2 17h3v1h-3zM8 17h1v1h-1zM10 17h3v1h-3zM16 17h1v1h-1zM19 17h1v1h-1zM21 17h2v1h-2zM24 17h1v1h-1zM26 17h3v1h-3zM0 18h8v1h-8zM11 18h4v1h-4zM16 18h4v1h-4zM22 18h1v1h-1zM24 18h2v1h-2zM28 18h1v1h-1zM0 19h1v1h-1zM3 19h1v1h-1zM8 19h4v1h-4zM14 19h3v1h-3zM18 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM0 20h1v1h-1zM4 20h1v1h-1zM6 20h2v1h-2zM9 20h2v1h-2zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h5v1h-5zM26 20h3v1h-3zM8 21h1v1h-1zM11 21h3v1h-3zM16 21h5v1h-5zM24 21h2v1h-2zM0 22h7v1h-7zM9 22h1v1h-1zM12 22h6v1h-6zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h3v1h-3zM17 23h2v1h-2zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h5v1h-5zM15 24h3v1h-3zM19 24h7v1h-7zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM10 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM25 25h3v1h-3zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM9 26h1v1h-1zM12 26h3v1h-3zM18 26h1v1h-1zM20 26h1v1h-1zM22 26h6v1h-6zM0 27h1v1h-1zM6 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM19 27h1v1h-1zM22 27h2v1h-2zM25 27h2v1h-2zM28 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h3v1h-3zM14 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM21 28h6v1h-6z" fill="#15151c"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <!-- Stickers around the card -->
+        <svg class="st jsp jsp1" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="st jsp jsp2" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="st s1" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart-dots"/></svg>
+        <svg class="st s2" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart-line"/></svg>
+        <svg class="st s3" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>
+        <svg class="st sp1" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="st sp2" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+      </div>
+
+      <!-- Decorations behind the character (orbit rings, charms, sparkles) -->
+      <div class="deco" aria-hidden="true">
+      <svg viewBox="0 0 540 548">
+      <defs>
+      <linearGradient id="orb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cfd5e3" stop-opacity=".1"/>
+      <stop offset=".35" stop-color="#8f98ab"/>
+      <stop offset=".65" stop-color="#f6f7fb"/>
+      <stop offset="1" stop-color="#9aa3b8" stop-opacity=".15"/>
+      </linearGradient>
+      </defs>
+      <g transform="rotate(-14 270 118)">
+      <g class="tilt">
+      <ellipse cx="270" cy="118" rx="262" ry="70" fill="none" stroke="url(#orb)" stroke-width="2.4"/>
+      </g>
+      </g>
+      <g transform="rotate(12 270 140)">
+      <ellipse cx="270" cy="140" rx="226" ry="52" fill="none" stroke="url(#orb)" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round"/>
+      </g>
+      <g class="fl">
+      <use href="#heart" x="30" y="60" width="46" height="46" fill="url(#sv)" stroke="#8a93a7" stroke-width=".7"/>
+      </g>
+      <g class="fl f2">
+      <polygon transform="translate(496 62) scale(2.5)" points="0,-8 2.4,-2.5 8,-2.5 3.6,1.3 5,7 0,3.6 -5,7 -3.6,1.3 -8,-2.5 -2.4,-2.5" fill="url(#sv)" stroke="#8a93a7" stroke-width=".5" stroke-linejoin="round"/>
+      </g>
+      <g class="fl f3">
+      <use href="#heart" x="440" y="168" width="26" height="26" fill="url(#sv)" stroke="#8a93a7" stroke-width=".7"/>
+      </g>
+      <use class="tw" href="#spark" x="118" y="30" width="22" height="22" fill="#aab3c7"/>
+      <use class="tw t2" href="#spark" x="404" y="18" width="17" height="17" fill="#aab3c7"/>
+      <use class="tw" href="#spark" x="56" y="150" width="14" height="14" fill="#aab3c7"/>
+      <use class="tw t2" href="#spark" x="494" y="128" width="19" height="19" fill="#aab3c7"/>
+      <use class="tw" href="#spark" x="262" y="2" width="13" height="13" fill="#aab3c7"/>
+      </svg>
+      </div>
+
+      <!-- Main character. Replace via assets/character.webp or SITE_CONFIG.characterUrl -->
+      <img class="art" id="charImg" src="assets/character.webp" alt="Anime character illustration" draggable="false">
+    </section>
+
+    <!-- ===== "What I build": contact / social cards ===== -->
+    <section class="sum" id="sum">
+      <h2>What I <span class="pill">build</span></h2>
+      <div class="cards">
+        <div class="sc">
+          <small>Instragam</small><strong>Instragam</strong><small>Personal ACC</small>
+          <a class="go g" href="https://www.instagram.com/c4hyoooz?avpt=M2Zxd2E2c2hudjV1" target="_blank" rel="noopener" aria-label="Open Instagram"><svg class="i"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="sc dark">
+          <small>WhatsApp</small><strong>WhatsApp</strong><small>Contact me</small>
+          <a class="go" href="https://wa.me/6285943564390?s=t" target="_blank" rel="noopener" aria-label="Open WhatsApp"><svg class="i"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="sc">
+          <small>Discord</small><strong>@Chyozzyy</strong><small>React · TypeScript · Vite</small>
+          <a class="go" href="" target="_blank" rel="noopener" aria-label="Open Discord"><svg class="i"><use href="#arrow"/></svg></a>
+        </div>
+        <a class="sc white" href="" target="_blank" rel="noopener">
+          <small>GitHub</small><strong>@ChyoeL</strong><small>All my code</small>
+          <span class="go g"><svg class="i"><use href="#arrow"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Right column: project list, theme toggle, day progress ===== -->
+    <aside class="right">
+
+      <!-- Project list (to-do style). State handling: js/main.js -> initProjectList() -->
+      <div class="panel todo">
+        <svg class="st s-a" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="st s-b" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="st s-c" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+        <h2><span class="ttl">Project List</span></h2>
+        <div class="dd"><span>Day<b id="day">&nbsp;</b></span><span>Date<b id="date">&nbsp;</b></span></div>
+        <div class="th">
+          <span>No.</span><span>To Do</span>
+          <span class="mk"><svg class="i"><use href="#check"/></svg></span>
+          <span class="mk"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+        </div>
+        <div class="rows" id="rows">
+        <div class="rw done">
+          <span class="no">1</span>
+          <span class="td">Spawner Tracke</span>
+          <button class="bx ok" type="button" aria-label="Mark done" aria-pressed="true"></button>
+          <button class="bx no2" type="button" aria-label="Mark cancelled" aria-pressed="false"></button>
+        </div>
+        <div class="rw">
+          <span class="no">2</span>
+          <span class="td">Music Player</span>
+          <button class="bx ok" type="button" aria-label="Mark done" aria-pressed="false"></button>
+          <button class="bx no2" type="button" aria-label="Mark cancelled" aria-pressed="false"></button>
+        </div>
+        <div class="rw">
+          <span class="no">3</span>
+          <span class="td">Design Goth</span>
+          <button class="bx ok" type="button" aria-label="Mark done" aria-pressed="false"></button>
+          <button class="bx no2" type="button" aria-label="Mark cancelled" aria-pressed="false"></button>
+        </div>
+        <div class="rw">
+          <span class="no">4</span>
+          <span class="td">Clip tool for streamers</span>
+          <button class="bx ok" type="button" aria-label="Mark done" aria-pressed="false"></button>
+          <button class="bx no2" type="button" aria-label="Mark cancelled" aria-pressed="false"></button>
+        </div>
+        <div class="rw">
+          <span class="no">5</span>
+          <span class="td">2D VTuber char</span>
+          <button class="bx ok" type="button" aria-label="Mark done" aria-pressed="false"></button>
+          <button class="bx no2" type="button" aria-label="Mark cancelled" aria-pressed="false"></button>
+        </div>
+        <div class="rw">
+          <span class="no">6</span>
+          <span class="td">Photography</span>
+          <button class="bx ok" type="button" aria-label="Mark done" aria-pressed="false"></button>
+          <button class="bx no2" type="button" aria-label="Mark cancelled" aria-pressed="false"></button>
+        </div>
+        </div>
+        <p id="none" hidden>No project matches your search.</p>
+      </div>
+
+      <!-- Light / dark toggle -->
+      <div class="theme">
+        <span id="modeLabel">Light Mode</span>
+        <div>
+          <button class="tb on" type="button" data-t="light" aria-label="Light mode"><svg class="i"><use href="#sun"/></svg></button>
+          <button class="tb" type="button" data-t="dark" aria-label="Dark mode"><svg class="i"><use href="#moon"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Day progress (clock in WIB) -->
+      <div class="panel perf">
+        <b>Day progress</b>
+        <div class="track"><span id="fill"></span></div>
+        <div class="time"><span id="time">--:--</span><sup>WIB</sup></div>
+        <small>Indonesia · local time</small>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===== WhatsApp QR dialog (filled by js/main.js) ===== -->
+  <dialog id="qrDlg" aria-label="WhatsApp QR code">
+    <div class="qrbox" id="qrBig"></div>
+    <p>Scan with your phone camera to chat on WhatsApp.</p>
+    <div class="qra">
+      <a href="https://wa.me/6285943564390" target="_blank" rel="noopener">Open WhatsApp</a>
+      <button type="button" id="qrClose">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Scripts: config first, then the main script -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

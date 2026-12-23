@@ -1,0 +1,88 @@
+/* Layout: the grid of the big card and where each region sits. */
+
+/* ==========================================================================
+   Page grid (the big card)
+   ========================================================================== */
+
+.shell {
+  position: relative;
+  max-width: 1180px;
+  margin: 24px auto;
+  padding: 22px;
+  border-radius: 36px;
+  background: var(--shell);
+  border: 1px solid var(--panel);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: grid;
+  grid-template-columns: 56px 1fr 1fr 290px;
+  grid-template-areas: "top top top top" "side stage stage right" "side sum sum right";
+  gap: 18px;
+}
+
+/* ==========================================================================
+   Header bar
+   ========================================================================== */
+
+.top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Side navigation container
+   ========================================================================== */
+
+.side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+/* ==========================================================================
+   Hero stage
+   ========================================================================== */
+
+.stage {
+  grid-area: stage;
+  position: relative;
+  min-height: 440px;
+}
+
+/* ==========================================================================
+   "What I build" section
+   ========================================================================== */
+
+.sum {
+  grid-area: sum;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+
+.sum {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Right column
+   ========================================================================== */
+
+.right {
+  grid-area: right;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
